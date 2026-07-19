@@ -1,9 +1,10 @@
 ---
 name: notebookllm
-description: This skill should be used when the user asks to "use NotebookLM", "upload to NotebookLM", "add source to notebook", "ask NotebookLM", "generate audio overview", "create a notebook", "NotebookLM 怎麼用", "幫我用 NotebookLM", "下載 NotebookLM 內容", "產生簡報", "上傳到 NotebookLM", "問 NotebookLM", "產生語音摘要", "產生資訊圖表", or discusses using NotebookLM as a knowledge base, uploading research data, generating content from notebooks, or downloading generated content.
+description: "notebooklm, notebookllm, notebook, upload, add, source, ask, NotebookLM 怎麼用"
 version: 1.0.0
-tools: Bash, Read, Edit, Write, WebSearch, Task, mcp__playwright__browser_navigate, mcp__playwright__browser_snapshot, mcp__playwright__browser_click, mcp__playwright__browser_type, mcp__playwright__browser_wait_for, mcp__playwright__browser_file_upload, mcp__playwright__browser_evaluate, mcp__playwright__browser_run_code
+tools: Bash, Read, Edit, Write, WebSearch, Task
 argument-hint: <action> [notebook name] [content/URL]
+disable-model-invocation: true
 ---
 
 # NotebookLM

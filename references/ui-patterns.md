@@ -1,7 +1,7 @@
 # NotebookLM UI Patterns Reference
 
 Observed UI patterns from Playwright snapshots. These are guidelines -- always use
-`browser_snapshot` to find actual element refs at runtime.
+`npx @playwright/cli -s=nlm snapshot` to find actual element refs at runtime.
 
 Last verified: 2026-02-11
 

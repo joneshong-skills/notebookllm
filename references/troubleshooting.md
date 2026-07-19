@@ -20,9 +20,9 @@ Common errors, their symptoms, and solutions for NotebookLM automation.
 The Playwright browser session has no valid cookies, or cookies have expired.
 
 **Solution:**
-1. `browser_navigate` -> `https://notebooklm.google.com/`
+1. `npx @playwright/cli -s=nlm open "https://notebooklm.google.com/"`
 2. Inform user: "Please log in to your Google account in the Playwright browser window."
-3. `browser_wait_for` -> wait for text "建立新的筆記本" or "Create new notebook" (up to 120s)
+3. Poll with `snapshot` until text "建立新的筆記本" or "Create new notebook" appears (up to 120s)
 4. Once logged in, cookies persist for the session. Proceed with the original task.
 
 ### Symptom: Redirected to accounts.google.com mid-operation
@@ -31,14 +31,14 @@ Session expired during a long operation (>30 min idle).
 
 **Solution:**
 1. Stop current flow
-2. `browser_navigate` -> `https://notebooklm.google.com/`
+2. `npx @playwright/cli -s=nlm open "https://notebooklm.google.com/"`
 3. If login page appears -> follow login procedure above
 4. Re-open the target notebook and retry the failed operation
 
 ### How to verify login state
 
-1. `browser_navigate` -> `https://notebooklm.google.com/`
-2. `browser_snapshot` -> check for:
+1. `npx @playwright/cli -s=nlm open "https://notebooklm.google.com/"`
+2. `npx @playwright/cli -s=nlm snapshot` -> check for:
    - **Logged in**: "建立新的筆記本" button visible, notebook list present
    - **Not logged in**: Google login form, "Sign in" text, or redirect URL contains `accounts.google.com`
 
@@ -51,7 +51,7 @@ Session expired during a long operation (>30 min idle).
 After adding a URL or file, the source doesn't appear in the list within 60s.
 
 **Solutions (try in order):**
-1. `browser_snapshot` -> check if an error message appeared in the dialog
+1. `npx @playwright/cli -s=nlm snapshot` -> check if an error message appeared in the dialog
 2. If no error -> wait another 30s (large files can take up to 90s)
 3. If still processing -> close the add-source dialog, refresh the page, check source list
 4. If source is missing -> retry adding it
@@ -84,7 +84,7 @@ The URL is paywalled, geo-restricted, or returns non-HTML content.
 The most common issue. NotebookLM updates its UI frequently.
 
 **Solutions:**
-1. Take a fresh `browser_snapshot` -- refs change every page load
+1. Take a fresh `snapshot` -- refs change every page load
 2. Look for **similar text** (Google may A/B test different labels)
 3. Check if the page is fully loaded: look for the three-panel layout (來源 / 對話 / 工作室)
 4. If a dialog is expected but missing -> the previous click may not have registered. Retry the click.
@@ -95,7 +95,7 @@ The most common issue. NotebookLM updates its UI frequently.
 If user changed their Google account language, all button texts change.
 
 **Solutions:**
-- Use `browser_snapshot` and match by element structure rather than exact text
+- Use `snapshot` and match by element structure rather than exact text
 - Common mappings: "來源" = "Sources", "新增來源" = "Add source", "工作室" = "Studio"
 - Update `references/ui-patterns.md` if persistent language change detected
 
@@ -133,7 +133,7 @@ Not enough sources loaded, or sources are still processing.
 **Solutions:**
 1. Ensure at least 1 source is fully processed
 2. For Audio/Video Overview: some source types may not be supported
-3. `browser_snapshot` -> check if there's a tooltip or error message on the disabled button
+3. `npx @playwright/cli -s=nlm snapshot` -> check if there's a tooltip or error message on the disabled button
 
 ### Symptom: Generation starts but fails
 
