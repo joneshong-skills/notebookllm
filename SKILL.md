@@ -4,7 +4,6 @@ description: "notebooklm, notebookllm, notebook, upload, add, source, ask, Noteb
 version: 1.0.0
 tools: Bash, Read, Edit, Write, WebSearch, Task
 argument-hint: <action> [notebook name] [content/URL]
-disable-model-invocation: true
 ---
 
 # NotebookLM
